@@ -36,9 +36,9 @@ int main(int argc, char* argv[]) {
 
     vector<Tramo> linea;
     string nombre;
+    int quantum = 0;
 
     if (opcion == 1) {
-        int quantum = 0;
         cout << "Quantum: ";
         cin >> quantum;
         if (quantum < 1) {
@@ -69,5 +69,11 @@ int main(int argc, char* argv[]) {
     mostrarGantt(linea);
     mostrarTabla(procesos, linea);
     guardarLineaDeTiempo("salida/" + nombre + ".csv", linea);
+    guardarMetricas("salida/" + nombre + "_metricas.csv",
+                    "salida/" + nombre + "_resumen.csv",
+                    nombre,
+                    quantum,
+                    procesos,
+                    linea);
     return 0;
 }
