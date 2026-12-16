@@ -1,6 +1,6 @@
 CFLAGS = -Wall -Wextra -Iinclude
 
-OBJ = src/main.o src/extractor.o src/reporte.o src/rr.o src/fcfs.o src/sjf.o src/cfs.o
+OBJ = src/main.o src/extractor.o src/reporte.o src/visualizador.o src/rr.o src/fcfs.o src/sjf.o src/cfs.o
 BIN = planificador
 
 all: $(BIN)

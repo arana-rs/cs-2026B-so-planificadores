@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include <string.h>
 
+// inicializa los contadores y promedios de un Resultado en cero
 void iniciar_resultado(Resultado *res, const char *algoritmo) {
     res->num_tramos = 0;
     res->num_procesos = 0;
@@ -13,10 +14,12 @@ void iniciar_resultado(Resultado *res, const char *algoritmo) {
     snprintf(res->algoritmo, sizeof(res->algoritmo), "%s", algoritmo);
 }
 
+// registra un tramo de ejecucion [inicio, fin) para el proceso `p`
 void agregar_tramo(Resultado *res, Proceso p, int inicio, int fin) {
     if (inicio >= fin)
         return;
 
+    // si el mismo proceso sigue ejecutando sin huecos, juntamos ambos tramos
     if (res->num_tramos > 0) {
         Tramo *ultimo = &res->tramos[res->num_tramos - 1];
         if (ultimo->pid == p.pid && ultimo->fin == inicio) {
@@ -36,6 +39,7 @@ void agregar_tramo(Resultado *res, Proceso p, int inicio, int fin) {
     res->num_tramos++;
 }
 
+// calcula inicio, fin, retorno, espera y respuesta de un proceso segun sus tramos
 MetricaProceso calcular_metrica_proceso(Proceso p, Tramo tramos[], int num_tramos) {
     MetricaProceso m;
     int j;
@@ -52,6 +56,7 @@ MetricaProceso calcular_metrica_proceso(Proceso p, Tramo tramos[], int num_tramo
         if (tramos[j].pid != p.pid)
             continue;
 
+        // el primer tramo da el inicio y el ultimo queda como fin
         if (!encontro) {
             m.inicio = tramos[j].inicio;
             encontro = true;
@@ -65,6 +70,7 @@ MetricaProceso calcular_metrica_proceso(Proceso p, Tramo tramos[], int num_tramo
     return m;
 }
 
+// calcula las metricas de todos los procesos y los promedios del algoritmo
 void calcular_metricas(Proceso procesos[], int n, Resultado *res) {
     int i;
     double suma_espera = 0.0;
@@ -88,6 +94,7 @@ void calcular_metricas(Proceso procesos[], int n, Resultado *res) {
     res->respuesta_promedio = suma_respuesta / n;
 }
 
+// imprime la lista simple de tramos en consola
 void mostrar_gantt(Resultado *res) {
     int i;
 
@@ -98,6 +105,7 @@ void mostrar_gantt(Resultado *res) {
     }
 }
 
+// imprime la tabla detallada de tiempos por proceso y sus promedios
 void mostrar_tabla_metricas(Resultado *res) {
     int i;
 
@@ -118,11 +126,13 @@ void mostrar_tabla_metricas(Resultado *res) {
     printf("Tiempo de respuesta promedio: %.2f\n", res->respuesta_promedio);
 }
 
+// muestra Gantt simple seguido de la tabla de metricas
 void mostrar_resultado(Resultado *res) {
     mostrar_gantt(res);
     mostrar_tabla_metricas(res);
 }
 
+// guarda los procesos extraidos de /proc en un CSV
 void guardar_procesos_csv(const char *ruta, Proceso procesos[], int n) {
     FILE *archivo;
     int i;
@@ -144,6 +154,7 @@ void guardar_procesos_csv(const char *ruta, Proceso procesos[], int n) {
     fclose(archivo);
 }
 
+// guarda los tramos de ejecucion en <prefijo>_tramos.csv
 void guardar_tramos_csv(const char *prefijo, Resultado *res) {
     char ruta[512];
     FILE *archivo;
@@ -165,6 +176,7 @@ void guardar_tramos_csv(const char *prefijo, Resultado *res) {
     fclose(archivo);
 }
 
+// guarda las metricas individuales en <prefijo>_metricas.csv
 void guardar_metricas_csv(const char *prefijo, Resultado *res) {
     char ruta[512];
     FILE *archivo;
@@ -188,6 +200,7 @@ void guardar_metricas_csv(const char *prefijo, Resultado *res) {
     fclose(archivo);
 }
 
+// guarda el resumen de promedios en <prefijo>_resumen.csv
 void guardar_resumen_csv(const char *prefijo, Resultado *res) {
     char ruta[512];
     FILE *archivo;
@@ -207,6 +220,7 @@ void guardar_resumen_csv(const char *prefijo, Resultado *res) {
     fclose(archivo);
 }
 
+// guarda los 3 CSV de salida para un resultado
 void guardar_resultado_csv(const char *prefijo, Resultado *res) {
     guardar_tramos_csv(prefijo, res);
     guardar_metricas_csv(prefijo, res);
