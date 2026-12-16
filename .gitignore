@@ -1,3 +1,4 @@
 tmp/
 salida/
 planificador
+*.o

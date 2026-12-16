@@ -1,8 +1,15 @@
-CXX = g++
-CXXFLAGS = -std=c++17 -Wall -Wextra -g -Iinclude
+CFLAGS = -Wall -Wextra -Iinclude
 
-planificador: src/*.cpp include/*.h
-	$(CXX) $(CXXFLAGS) src/*.cpp -o planificador
+OBJ = src/main.o src/extractor.o src/reporte.o src/rr.o src/fcfs.o src/sjf.o src/cfs.o
+BIN = planificador
+
+all: $(BIN)
+
+$(BIN): $(OBJ)
+	gcc $(CFLAGS) -o $(BIN) $(OBJ)
+
+src/%.o: src/%.c
+	gcc $(CFLAGS) -c $< -o $@
 
 clean:
-	rm -f planificador
+	rm -f $(OBJ) $(BIN)

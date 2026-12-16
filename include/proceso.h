@@ -1,20 +1,16 @@
-#pragma once
+#ifndef PROCESO_H
+#define PROCESO_H
 
-#include <string>
-
-using namespace std;
-
-struct Proceso {
+typedef struct {
     int pid;
-    string nombre;
-    int llegada;    // instante en que llega a la cola de listos
-    int rafaga;     // ráfaga de CPU, siempre >= 1
-    int prioridad;  // valor nice (-20 a 19): menor valor = mayor prioridad
-};
+    char nombre[64];
+    char estado;
+    unsigned long cpu_total;
+    unsigned long long start_time;
+    long prioridad;
+    long nice;
+    int llegada;
+    int rafaga;
+} Proceso;
 
-// Tiempo de CPU que se le dio a un proceso, desde inicio hasta fin (sin incluir fin).
-struct Tramo {
-    int pid;
-    int inicio;
-    int fin;
-};
+#endif
